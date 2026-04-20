@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JRB Product Launch Process</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #fafaf8;
+    --cream: #f5f4f0;
+    --gray-100: #efefec;
+    --gray-200: #ddddd8;
+    --gray-400: #a8a8a2;
+    --gray-600: #6b6b65;
+    --gray-800: #2e2e2a;
+    --accent: #c8a882;
+    --accent-light: #f0e8dc;
+    --key-border: #0a0a0a;
+    --merged-border: #a8a8a2;
+    --font-sans: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--white);
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  .header {
+    border-bottom: 1px solid var(--gray-200);
+    padding: 40px 60px 32px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .header-left {}
+  .brand-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .page-title {
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--black);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .header-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .meta-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid var(--gray-200);
+    border-radius: 2px;
+    color: var(--gray-600);
+    background: var(--cream);
+  }
+
+  .tier-nav {
+    padding: 0 60px;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    gap: 0;
+  }
+  .tier-btn {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 14px 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--gray-400);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tier-btn.active {
+    color: var(--black);
+    border-bottom-color: var(--black);
+  }
+
+  .main { padding: 40px 60px 80px; }
+
+  .tier-content { display: none; }
+  .tier-content.active { display: block; }
+
+  .phase-block { margin-bottom: 48px; }
+
+  .phase-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .phase-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-400);
+    letter-spacing: 0.1em;
+  }
+  .phase-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--black);
+    letter-spacing: 0.02em;
+  }
+  .phase-weeks {
+    font-size: 11px;
+    color: var(--gray-400);
+    margin-left: auto;
+    font-weight: 400;
+  }
+
+  .steps-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .steps-row::-webkit-scrollbar { height: 3px; }
+  .steps-row::-webkit-scrollbar-track { background: var(--gray-100); }
+  .steps-row::-webkit-scrollbar-thumb { background: var(--gray-200); }
+
+  .step-arrow {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    color: var(--gray-300);
+    font-size: 16px;
+    color: var(--gray-400);
+  }
+
+  .step {
+    flex: 0 0 auto;
+    width: 156px;
+    border: 1px solid var(--gray-200);
+    border-radius: 3px;
+    padding: 12px 12px 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    background: var(--white);
+    position: relative;
+  }
+  .step:hover { border-color: var(--black); background: var(--cream); }
+  .step.active { border-color: var(--black); background: var(--cream); }
+  .step.key { border-left: 3px solid var(--black); }
+  .step.optional { border-style: dashed; }
+  .step.merged { border-left: 3px solid var(--merged-border); }
+  .step.removed { opacity: 0.35; pointer-events: none; }
+
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-400);
+    margin-bottom: 5px;
+  }
+  .step-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--black);
+    line-height: 1.45;
+    margin-bottom: 5px;
+  }
+  .step-week {
+    font-size: 10px;
+    color: var(--gray-400);
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+  }
+  .step-owner {
+    font-size: 10px;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .step-badges { display: flex; gap: 3px; flex-wrap: wrap; }
+  .badge {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 5px;
+    border-radius: 1px;
+  }
+  .b-key { background: var(--black); color: var(--white); }
+  .b-opt { background: var(--gray-100); color: var(--gray-600); border: 1px solid var(--gray-200); }
+  .b-mrg { background: var(--gray-100); color: var(--gray-600); border: 1px solid var(--gray-200); }
+  .b-rmv { background: var(--gray-100); color: var(--gray-400); text-decoration: line-through; }
+  .b-skill { background: var(--accent-light); color: #7a5c3a; font-family: var(--font-mono); font-size: 9px; }
+
+  .detail-area { margin-top: 16px; }
+
+  .detail-panel {
+    display: none;
+    background: var(--cream);
+    border: 1px solid var(--gray-200);
+    border-radius: 3px;
+    padding: 20px 24px;
+    margin-top: 4px;
+    animation: slideIn 0.15s ease;
+  }
+  .detail-panel.open { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .dp-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .dp-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--black);
+  }
+  .dp-close {
+    font-size: 11px;
+    color: var(--gray-400);
+    cursor: pointer;
+    padding: 2px 4px;
+    border: none;
+    background: none;
+    font-family: var(--font-sans);
+    letter-spacing: 0.05em;
+  }
+  .dp-close:hover { color: var(--black); }
+
+  .dp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .dp-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 2px;
+    padding: 8px 10px;
+  }
+  .dp-card-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 3px;
+  }
+  .dp-card-value {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--black);
+    line-height: 1.4;
+  }
+
+  .dp-note {
+    background: var(--white);
+    border-left: 2px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 0 2px 2px 0;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--gray-600);
+    line-height: 1.6;
+  }
+  .dp-note-source {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .dp-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .dp-link {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 10px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 2px;
+    color: var(--black);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: border-color 0.1s, background 0.1s;
+  }
+  .dp-link:hover { border-color: var(--black); background: var(--cream); }
+
+  .dp-skills {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .dp-skill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    background: var(--accent-light);
+    border: 1px solid #e0cdb8;
+    border-radius: 2px;
+    color: #7a5c3a;
+  }
+  .dp-skill.needed { background: var(--gray-100); border-color: var(--gray-200); color: var(--gray-600); }
+
+  .dp-pending {
+    font-size: 11px;
+    color: var(--gray-400);
+    font-style: italic;
+    margin-top: 10px;
+    padding: 6px 10px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 2px;
+  }
+
+  .dp-section-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin: 12px 0 6px;
+  }
+
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 16px 60px;
+    border-top: 1px solid var(--gray-200);
+    background: var(--cream);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--gray-600);
+  }
+  .legend-swatch {
+    width: 14px;
+    height: 18px;
+    border: 1px solid var(--gray-200);
+    border-radius: 2px;
+  }
+  .legend-swatch.key { border-left: 3px solid var(--black); }
+  .legend-swatch.merged { border-left: 3px solid var(--merged-border); }
+  .legend-swatch.optional { border-style: dashed; }
+  .legend-swatch.removed { opacity: 0.35; }
+
+  .footer {
+    padding: 16px 60px;
+    border-top: 1px solid var(--gray-200);
+    font-size: 10px;
+    color: var(--gray-400);
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 768px) {
+    .header, .tier-nav, .main, .legend, .footer { padding-left: 20px; padding-right: 20px; }
+    .header { padding-top: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="brand-label">Jones Road Beauty</div>
+    <div class="page-title">Product Launch Process</div>
+  </div>
+  <div class="header-meta">
+    <span class="meta-tag">2026</span>
+    <span class="meta-tag">Tier 1 · 40 wks</span>
+    <span class="meta-tag">Tier 2–3 · 28 wks</span>
+  </div>
+</div>
+
+<div class="tier-nav">
+  <button class="tier-btn active" onclick="showTier('t1')">Tier 1</button>
+  <button class="tier-btn" onclick="showTier('t23')">Tier 2–3</button>
+</div>
+
+<div class="main">
+
+  <!-- TIER 1 -->
+  <div id="t1" class="tier-content active">
+
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">01</span>
+        <span class="phase-name">Kick Off</span>
+        <span class="phase-weeks">Weeks 40–32</span>
+      </div>
+      <div class="steps-row">
+        <div class="step key" onclick="openDetail('s1')">
+          <div class="step-num">01</div>
+          <div class="step-title">PD Kickoff</div>
+          <div class="step-week">Wk 40</div>
+          <div class="step-owner">Katie · Chrissy</div>
+          <div class="step-badges"><span class="badge b-key">Key</span><span class="badge b-skill">/pd-bulletin</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s2')">
+          <div class="step-num">02</div>
+          <div class="step-title">Survey & Consumer Info</div>
+          <div class="step-week">Wk 36</div>
+          <div class="step-owner">Payal</div>
+          <div class="step-badges"><span class="badge b-skill">/product-launch-survey</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s3')">
+          <div class="step-num">03</div>
+          <div class="step-title">Strategic Brief</div>
+          <div class="step-week">Wk 34</div>
+          <div class="step-owner">Payal</div>
+          <div class="step-badges"><span class="badge b-skill">/strategic-brief</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step key" onclick="openDetail('s4')">
+          <div class="step-num">04</div>
+          <div class="step-title">Deliver Brief for Sign-Off</div>
+          <div class="step-week">Wk 33</div>
+          <div class="step-owner">Kirsten → Bobbi</div>
+          <div class="step-badges"><span class="badge b-key">Key</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s5')">
+          <div class="step-num">05</div>
+          <div class="step-title">Finalize Brief</div>
+          <div class="step-week">Wk 32</div>
+          <div class="step-owner">Kirsten → Cody · Bobbi</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s6')">
+          <div class="step-num">06</div>
+          <div class="step-title">Hand Off to Erin</div>
+          <div class="step-week">Wk 31</div>
+          <div class="step-owner">Kirsten</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s7')">
+          <div class="step-num">07</div>
+          <div class="step-title">Hand Samples Received</div>
+          <div class="step-week">Wk 28</div>
+          <div class="step-owner">PD Team</div>
+        </div>
+      </div>
+      <div class="detail-area" id="da-t1-p1"></div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">02</span>
+        <span class="phase-name">Creative Concept</span>
+        <span class="phase-weeks">Weeks 31–26</span>
+      </div>
+      <div class="steps-row">
+        <div class="step" onclick="openDetail('s8')">
+          <div class="step-num">08</div>
+          <div class="step-title">Campaign Pitch</div>
+          <div class="step-week">Wk 28</div>
+          <div class="step-owner">Erin · Sam O'Hara</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step key" onclick="openDetail('s9')">
+          <div class="step-num">09</div>
+          <div class="step-title">Creative Direction Meeting</div>
+          <div class="step-week">Wk 26</div>
+          <div class="step-owner">Erin → Bobbi · Cody</div>
+          <div class="step-badges"><span class="badge b-key">Key</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s10')">
+          <div class="step-num">10</div>
+          <div class="step-title">Solidify Creative Direction</div>
+          <div class="step-week">Wk 25</div>
+          <div class="step-owner">Erin → Cody · Bobbi</div>
+        </div>
+      </div>
+      <div class="detail-area" id="da-t1-p2"></div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">03</span>
+        <span class="phase-name">Channel Brief & Strategy</span>
+        <span class="phase-weeks">Weeks 25–18</span>
+      </div>
+      <div class="steps-row">
+        <div class="step key" onclick="openDetail('s11')">
+          <div class="step-num">11</div>
+          <div class="step-title">Launch Brief (Figma)</div>
+          <div class="step-week">Wk 24</div>
+          <div class="step-owner">Erin</div>
+          <div class="step-badges"><span class="badge b-key">Key</span><span class="badge b-skill">/launch-brief</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s12')">
+          <div class="step-num">12</div>
+          <div class="step-title">Share Launch Brief</div>
+          <div class="step-week">Wk 23</div>
+          <div class="step-owner">Carly</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step optional" onclick="openDetail('s13')">
+          <div class="step-num">13</div>
+          <div class="step-title">Team Leads Alignment</div>
+          <div class="step-week">Wk 22</div>
+          <div class="step-owner">Kirsten</div>
+          <div class="step-badges"><span class="badge b-opt">Optional</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step key" onclick="openDetail('s14')">
+          <div class="step-num">14</div>
+          <div class="step-title">Channel Strategy Due</div>
+          <div class="step-week">Wk 21</div>
+          <div class="step-owner">Team Leads → Cody</div>
+          <div class="step-badges"><span class="badge b-key">Key</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s15')">
+          <div class="step-num">15</div>
+          <div class="step-title">Channel Feedback</div>
+          <div class="step-week">Wk 20</div>
+          <div class="step-owner">Cody</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step key" onclick="openDetail('s16')">
+          <div class="step-num">16</div>
+          <div class="step-title">Strategy Locked</div>
+          <div class="step-week">Wk 19</div>
+          <div class="step-owner">Kirsten → Cody</div>
+          <div class="step-badges"><span class="badge b-key">Key</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s17')">
+          <div class="step-num">17</div>
+          <div class="step-title">Shotlist & Asset Requests</div>
+          <div class="step-week">Wk 18</div>
+          <div class="step-owner">Team Leads</div>
+        </div>
+      </div>
+      <div class="detail-area" id="da-t1-p3"></div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">04</span>
+        <span class="phase-name">Creative Production & Photoshoots</span>
+        <span class="phase-weeks">Weeks 17–10</span>
+      </div>
+      <div class="steps-row">
+        <div class="step" onclick="openDetail('s18')">
+          <div class="step-num">18</div>
+          <div class="step-title">Shot List Confirmed</div>
+          <div class="step-week">Wk 17</div>
+          <div class="step-owner">Erin</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s19')">
+          <div class="step-num">19</div>
+          <div class="step-title">Pre-Series Samples</div>
+          <div class="step-week">Wk 16</div>
+          <div class="step-owner">PD Team</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step key" onclick="openDetail('s20')">
+          <div class="step-num">20</div>
+          <div class="step-title">Photoshoots</div>
+          <div class="step-week">Wk 15</div>
+          <div class="step-owner">Genevieve</div>
+          <div class="step-badges"><span class="badge b-key">Key</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s21')">
+          <div class="step-num">21</div>
+          <div class="step-title">Image Review & Selects</div>
+          <div class="step-week">Wks 14–12</div>
+          <div class="step-owner">Erin · Bobbi</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s22')">
+          <div class="step-num">22</div>
+          <div class="step-title">Receive Retouched Images</div>
+          <div class="step-week">Wk 10</div>
+          <div class="step-owner">Erin</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step key" onclick="openDetail('s23')">
+          <div class="step-num">23</div>
+          <div class="step-title">All Images Approved</div>
+          <div class="step-week">Wk 9</div>
+          <div class="step-owner">Erin → Bobbi</div>
+          <div class="step-badges"><span class="badge b-key">Key</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s24')">
+          <div class="step-num">24</div>
+          <div class="step-title">Creative Asset Review</div>
+          <div class="step-week">Wk 9</div>
+          <div class="step-owner">Diana → Cody</div>
+        </div>
+      </div>
+      <div class="detail-area" id="da-t1-p4"></div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">05</span>
+        <span class="phase-name">Launch Preparation</span>
+        <span class="phase-weeks">Weeks 9–4</span>
+      </div>
+      <div class="steps-row">
+        <div class="step" onclick="openDetail('s25')">
+          <div class="step-num">25</div>
+          <div class="step-title">Assets Briefed & Designed</div>
+          <div class="step-week">Wks 9–7</div>
+          <div class="step-owner">Team Leads · Diana</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s26')">
+          <div class="step-num">26</div>
+          <div class="step-title">Assets → Kirsten & Payal</div>
+          <div class="step-week">Wk 7</div>
+          <div class="step-owner">Carly</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s27')">
+          <div class="step-num">27</div>
+          <div class="step-title">Iterative Review w/ Cody</div>
+          <div class="step-week">Wk 6</div>
+          <div class="step-owner">Carly → Cody</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step optional" onclick="openDetail('s28')">
+          <div class="step-num">28</div>
+          <div class="step-title">Marketing Asset Review</div>
+          <div class="step-week">Wk 5</div>
+          <div class="step-owner">Carly</div>
+          <div class="step-badges"><span class="badge b-opt">Optional</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s29')">
+          <div class="step-num">29</div>
+          <div class="step-title">Share Assets w/ Bobbi</div>
+          <div class="step-week">Wk 4</div>
+          <div class="step-owner">Kirsten → Bobbi</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step key" onclick="openDetail('s30')">
+          <div class="step-num">30</div>
+          <div class="step-title">Plans & Creative Locked</div>
+          <div class="step-week">Wk 3</div>
+          <div class="step-owner">Cody → Bobbi</div>
+          <div class="step-badges"><span class="badge b-key">Key</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s31')">
+          <div class="step-num">31</div>
+          <div class="step-title">Social Content Shot</div>
+          <div class="step-week">Wk 2</div>
+          <div class="step-owner">Emma</div>
+        </div>
+      </div>
+      <div class="detail-area" id="da-t1-p5"></div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">06</span>
+        <span class="phase-name">Retrospective</span>
+        <span class="phase-weeks">+2 Weeks After Launch</span>
+      </div>
+      <div class="steps-row">
+        <div class="step" onclick="openDetail('s32')">
+          <div class="step-num">32</div>
+          <div class="step-title">Strategy Retro</div>
+          <div class="step-week">+2 wks</div>
+          <div class="step-owner">Kirsten → Cody</div>
+          <div class="step-badges"><span class="badge b-skill">/launch-retro</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('s33')">
+          <div class="step-num">33</div>
+          <div class="step-title">Operations Retro</div>
+          <div class="step-week">+2 wks</div>
+          <div class="step-owner">Carly</div>
+          <div class="step-badges"><span class="badge b-skill">/launch-retro</span></div>
+        </div>
+      </div>
+      <div class="detail-area" id="da-t1-p6"></div>
+    </div>
+
+  </div>
+
+  <!-- TIER 2-3 -->
+  <div id="t23" class="tier-content">
+
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">01</span>
+        <span class="phase-name">Kick Off</span>
+        <span class="phase-weeks">Weeks 28–24</span>
+      </div>
+      <div class="steps-row">
+        <div class="step removed">
+          <div class="step-num">—</div>
+          <div class="step-title">Survey Step</div>
+          <div class="step-week">Removed</div>
+          <div class="step-owner">Existing insights used</div>
+          <div class="step-badges"><span class="badge b-rmv">Removed</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step key" onclick="openDetail('t2s1')">
+          <div class="step-num">01</div>
+          <div class="step-title">PD Kickoff</div>
+          <div class="step-week">Wk 28</div>
+          <div class="step-owner">Katie · Chrissy</div>
+          <div class="step-badges"><span class="badge b-key">Key</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step merged" onclick="openDetail('t2s2')">
+          <div class="step-num">02</div>
+          <div class="step-title">Strategic Brief + Campaign Brainstorm</div>
+          <div class="step-week">Wk 26</div>
+          <div class="step-owner">Payal · Kirsten</div>
+          <div class="step-badges"><span class="badge b-mrg">Merged</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step merged" onclick="openDetail('t2s3')">
+          <div class="step-num">03</div>
+          <div class="step-title">Solidify + Hand Off</div>
+          <div class="step-week">Wk 25</div>
+          <div class="step-owner">Kirsten → Cody · Bobbi</div>
+          <div class="step-badges"><span class="badge b-mrg">Merged</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('t2s4')">
+          <div class="step-num">04</div>
+          <div class="step-title">Hand Samples Received</div>
+          <div class="step-week">Wk 24</div>
+          <div class="step-owner">PD Team</div>
+        </div>
+      </div>
+      <div class="detail-area" id="da-t23-p1"></div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">02</span>
+        <span class="phase-name">Creative Concept</span>
+        <span class="phase-weeks">Week 24</span>
+      </div>
+      <div class="steps-row">
+        <div class="step key merged" onclick="openDetail('t2s5')">
+          <div class="step-num">05</div>
+          <div class="step-title">Creative Direction Meeting</div>
+          <div class="step-week">Wk 24</div>
+          <div class="step-owner">Erin → Bobbi · Cody</div>
+          <div class="step-badges"><span class="badge b-key">Key</span><span class="badge b-mrg">Merged</span></div>
+        </div>
+      </div>
+      <div class="detail-area" id="da-t23-p2"></div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">03</span>
+        <span class="phase-name">Channel Brief & Strategy</span>
+        <span class="phase-weeks">Weeks 20–14</span>
+      </div>
+      <div class="steps-row">
+        <div class="step key merged" onclick="openDetail('t2s6')">
+          <div class="step-num">06</div>
+          <div class="step-title">Launch Brief (Figma)</div>
+          <div class="step-week">Wk 20</div>
+          <div class="step-owner">Erin</div>
+          <div class="step-badges"><span class="badge b-key">Key</span><span class="badge b-mrg">Merged</span><span class="badge b-skill">/launch-brief</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step key" onclick="openDetail('t2s7')">
+          <div class="step-num">07</div>
+          <div class="step-title">Channel Strategy Due</div>
+          <div class="step-week">Wk 16</div>
+          <div class="step-owner">Team Leads → Cody</div>
+          <div class="step-badges"><span class="badge b-key">Key</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('t2s8')">
+          <div class="step-num">08</div>
+          <div class="step-title">Cody Channel Feedback</div>
+          <div class="step-week">Wk 15</div>
+          <div class="step-owner">Cody</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step key" onclick="openDetail('t2s9')">
+          <div class="step-num">09</div>
+          <div class="step-title">Strategy Locked + Assets Due</div>
+          <div class="step-week">Wk 14</div>
+          <div class="step-owner">Kirsten → Cody</div>
+          <div class="step-badges"><span class="badge b-key">Key</span></div>
+        </div>
+      </div>
+      <div class="detail-area" id="da-t23-p3"></div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">04</span>
+        <span class="phase-name">Creative Production</span>
+        <span class="phase-weeks">Weeks 13–7</span>
+      </div>
+      <div class="steps-row">
+        <div class="step removed">
+          <div class="step-num">—</div>
+          <div class="step-title">Ben Ritter Shoot</div>
+          <div class="step-week">Removed</div>
+          <div class="step-owner">Jon P + In-House only</div>
+          <div class="step-badges"><span class="badge b-rmv">Removed</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('t2s10')">
+          <div class="step-num">10</div>
+          <div class="step-title">Pre-Series + Shot List</div>
+          <div class="step-week">Wk 13</div>
+          <div class="step-owner">Erin · PD</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step key" onclick="openDetail('t2s11')">
+          <div class="step-num">11</div>
+          <div class="step-title">Jon P + In-House Shoot</div>
+          <div class="step-week">Wk 11</div>
+          <div class="step-owner">Genevieve</div>
+          <div class="step-badges"><span class="badge b-key">Key</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('t2s12')">
+          <div class="step-num">12</div>
+          <div class="step-title">Selects & Retouching</div>
+          <div class="step-week">Wks 10–8</div>
+          <div class="step-owner">Erin · Bobbi</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step key" onclick="openDetail('t2s13')">
+          <div class="step-num">13</div>
+          <div class="step-title">Retouched Approved</div>
+          <div class="step-week">Wk 7</div>
+          <div class="step-owner">Erin → Bobbi</div>
+          <div class="step-badges"><span class="badge b-key">Key</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('t2s14')">
+          <div class="step-num">14</div>
+          <div class="step-title">Creative Asset Review</div>
+          <div class="step-week">Wk 7</div>
+          <div class="step-owner">Diana → Cody</div>
+        </div>
+      </div>
+      <div class="detail-area" id="da-t23-p4"></div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">05</span>
+        <span class="phase-name">Launch Preparation</span>
+        <span class="phase-weeks">Weeks 7–2</span>
+      </div>
+      <div class="steps-row">
+        <div class="step" onclick="openDetail('t2s15')">
+          <div class="step-num">15</div>
+          <div class="step-title">Assets Briefed & Designed</div>
+          <div class="step-week">Wks 7–5</div>
+          <div class="step-owner">Team Leads · Diana</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('t2s16')">
+          <div class="step-num">16</div>
+          <div class="step-title">Asset Deliverables Shared</div>
+          <div class="step-week">Wk 5</div>
+          <div class="step-owner">Carly</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('t2s17')">
+          <div class="step-num">17</div>
+          <div class="step-title">Marketing Asset Review</div>
+          <div class="step-week">Wk 4</div>
+          <div class="step-owner">Carly</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('t2s18')">
+          <div class="step-num">18</div>
+          <div class="step-title">Share Assets w/ Bobbi</div>
+          <div class="step-week">Wk 3</div>
+          <div class="step-owner">Kirsten → Bobbi</div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step key" onclick="openDetail('t2s19')">
+          <div class="step-num">19</div>
+          <div class="step-title">Plans & Creative Locked</div>
+          <div class="step-week">Wk 3</div>
+          <div class="step-owner">Cody → Bobbi</div>
+          <div class="step-badges"><span class="badge b-key">Key</span></div>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step" onclick="openDetail('t2s20')">
+          <div class="step-num">20</div>
+          <div class="step-title">Social Content Shot</div>
+          <div class="step-week">Wk 2</div>
+          <div class="step-owner">Emma</div>
+        </div>
+      </div>
+      <div class="detail-area" id="da-t23-p5"></div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">06</span>
+        <span class="phase-name">Retrospective</span>
+        <span class="phase-weeks">+2 Weeks After Launch</span>
+      </div>
+      <div class="steps-row">
+        <div class="step merged" onclick="openDetail('t2s21')">
+          <div class="step-num">21</div>
+          <div class="step-title">Combined Retro</div>
+          <div class="step-week">+2 wks</div>
+          <div class="step-owner">Kirsten → Cody</div>
+          <div class="step-badges"><span class="badge b-mrg">Merged</span><span class="badge b-skill">/launch-retro</span></div>
+        </div>
+      </div>
+      <div class="detail-area" id="da-t23-p6"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-swatch key"></div>Key milestone</div>
+  <div class="legend-item"><div class="legend-swatch merged"></div>Merged step</div>
+  <div class="legend-item"><div class="legend-swatch optional"></div>Optional</div>
+  <div class="legend-item"><div class="legend-swatch removed"></div>Removed for T2/3</div>
+  <div class="legend-item"><span style="font-family:var(--font-mono);font-size:10px;background:var(--accent-light);padding:2px 6px;border-radius:1px;color:#7a5c3a">/skill</span>&nbsp;Claude skill available</div>
+</div>
+
+<div class="footer">JRB_Launch_Process_2026 · Generated 2026-04-20 · Click any step to expand details</div>
+
+<!-- ALL DETAIL PANELS -->
+<div style="display:none">
+
+<div id="s1" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">01 · PD Kickoff</div><button class="dp-close" onclick="closeDetail('s1')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Katie · Chrissy</div></div>
+    <div class="dp-card"><div class="dp-card-label">Attendees</div><div class="dp-card-value">Cody, Bobbi, Nicole, Payal, Genevieve, Kirsten, Sam, Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Output</div><div class="dp-card-value">PD bulletin posted · team aligned</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">—</div></div>
+  </div>
+  <div class="dp-note"><div class="dp-note-source">Katie</div>Process is changing now that Nicole is on mat leave. She used to print out the entire PD Bulletin and bring trays of product + competitive. Katie is working with Ben and Cody on a new version — will share once ready.</div>
+  <div class="dp-section-label">Claude Skills</div>
+  <div class="dp-skills"><span class="dp-skill">/pd-bulletin</span><span class="dp-skill">/competitor-insights</span></div>
+</div>
+
+<div id="s2" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">02 · Survey & Collect Consumer Information</div><button class="dp-close" onclick="closeDetail('s2')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Payal</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Kirsten · Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Output</div><div class="dp-card-value">Typeform live in CAB + ListenLabs study live</div></div>
+  </div>
+  <div class="dp-section-label">Claude Skills</div>
+  <div class="dp-skills"><span class="dp-skill">/product-launch-survey</span><span class="dp-skill">/listenlabs</span><span class="dp-skill">/jrb-consumer-insights</span><span class="dp-skill">/outersignal</span><span class="dp-skill">/richpanel</span><span class="dp-skill">/junip</span></div>
+</div>
+
+<div id="s3" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">03 · Strategic Brief</div><button class="dp-close" onclick="closeDetail('s3')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Payal</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Output</div><div class="dp-card-value">Draft brief covering insights, positioning, messaging</div></div>
+  </div>
+  <div class="dp-section-label">Claude Skills</div>
+  <div class="dp-skills"><span class="dp-skill">/competitive-landscape</span><span class="dp-skill">/strategic-brief</span><span class="dp-skill">/jrb-consumer-insights</span><span class="dp-skill">/pd-bulletin</span></div>
+</div>
+
+<div id="s4" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">04 · Deliver Strategic Brief for Sign-Off</div><button class="dp-close" onclick="closeDetail('s4')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Payal</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Bobbi</div></div>
+    <div class="dp-card"><div class="dp-card-label">Post in</div><div class="dp-card-value">#brand</div></div>
+  </div>
+</div>
+
+<div id="s5" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">05 · Finalize Strategic Brief</div><button class="dp-close" onclick="closeDetail('s5')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Payal</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody · Bobbi</div></div>
+  </div>
+</div>
+
+<div id="s6" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">06 · Hand Off Brief + Creative Request to Erin</div><button class="dp-close" onclick="closeDetail('s6')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Post in</div><div class="dp-card-value">#creative-direction</div></div>
+  </div>
+</div>
+
+<div id="s7" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">07 · Hand Samples Received</div><button class="dp-close" onclick="closeDetail('s7')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">PD Team</div></div>
+    <div class="dp-card"><div class="dp-card-label">Note</div><div class="dp-card-value">Final formula, not final packaging</div></div>
+  </div>
+</div>
+
+<div id="s8" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">08 · Copy & Creative Develop Campaign Pitch</div><button class="dp-close" onclick="closeDetail('s8')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Sam O'Hara</div></div>
+    <div class="dp-card"><div class="dp-card-label">Note</div><div class="dp-card-value">Later becomes channel brief</div></div>
+  </div>
+  <div class="dp-pending">⏳ Waiting on notes from Erin</div>
+</div>
+
+<div id="s9" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">09 · Creative Direction Meeting</div><button class="dp-close" onclick="closeDetail('s9')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Jessie, Kirsten, Payal, Sam, Genevieve</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Bobbi · Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Note</div><div class="dp-card-value">Async for smaller campaigns</div></div>
+  </div>
+  <div class="dp-pending">⏳ Waiting on notes from Erin</div>
+</div>
+
+<div id="s10" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">10 · Incorporate Revisions + Solidify Creative Direction</div><button class="dp-close" onclick="closeDetail('s10')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody · Bobbi</div></div>
+  </div>
+  <div class="dp-pending">⏳ Waiting on notes from Erin</div>
+</div>
+
+<div id="s11" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">11 · Launch Brief</div><button class="dp-close" onclick="closeDetail('s11')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Erin (build)</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Kirsten (brief)</div></div>
+    <div class="dp-card"><div class="dp-card-label">Channels</div><div class="dp-card-value">Growth, Retail, Influencer, Retention, Social, PR, Experiential, PD</div></div>
+  </div>
+  <div class="dp-section-label">Claude Skills</div>
+  <div class="dp-skills"><span class="dp-skill">/launch-brief</span><span class="dp-skill">/creative-kickoff</span><span class="dp-skill">/paid-social-creative</span><span class="dp-skill">/retention-brief</span><span class="dp-skill">/organic-social-brief</span><span class="dp-skill">/ecomm-brief</span><span class="dp-skill">/influencer-brief</span><span class="dp-skill">/press-brief</span><span class="dp-skill">/retail-brief</span><span class="dp-skill">/brand-brief</span></div>
+  <div class="dp-pending">⏳ Waiting on notes from Erin</div>
+</div>
+
+<div id="s12" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">12 · Share Launch Brief</div><button class="dp-close" onclick="closeDetail('s12')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Carly</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Genevieve</div></div>
+    <div class="dp-card"><div class="dp-card-label">Post in</div><div class="dp-card-value">#marketing · #cx-marketing</div></div>
+  </div>
+  <div class="dp-note"><div class="dp-note-source">Carly</div>Erin creates this in Figma — it's an all-encompassing deck that briefs the whole team on the launch. Includes strategic brief content from Kirsten/Payal, copy from Sam O'Hara, launch phases/announcement strategy and calendar from Payal, and competitive from PD.</div>
+  <div class="dp-section-label">Example Launch Briefs</div>
+  <div class="dp-links">
+    <a class="dp-link" href="https://www.figma.com" target="_blank">Foundation Stick ↗</a>
+    <a class="dp-link" href="https://www.figma.com" target="_blank">MDW ↗</a>
+  </div>
+</div>
+
+<div id="s13" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">13 · Kirsten × Team Leads Alignment (optional)</div><button class="dp-close" onclick="closeDetail('s13')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Payal (maybe)</div></div>
+    <div class="dp-card"><div class="dp-card-label">Format</div><div class="dp-card-value">30 min per lead</div></div>
+    <div class="dp-card"><div class="dp-card-label">When</div><div class="dp-card-value">Tier A definitely, Tier B maybe</div></div>
+  </div>
+</div>
+
+<div id="s14" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">14 · Channel Strategy Due</div><button class="dp-close" onclick="closeDetail('s14')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Team Leads</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Deadline</div><div class="dp-card-value">EOD Tuesday</div></div>
+    <div class="dp-card"><div class="dp-card-label">Format</div><div class="dp-card-value">Figma — pending / feedback / approved dropdowns</div></div>
+  </div>
+</div>
+
+<div id="s15" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">15 · Channel Feedback</div><button class="dp-close" onclick="closeDetail('s15')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Format</div><div class="dp-card-value">Async — Friday after Thursday meeting</div></div>
+  </div>
+</div>
+
+<div id="s16" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">16 · Channel Strategy Locked & Approved</div><button class="dp-close" onclick="closeDetail('s16')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Includes</div><div class="dp-card-value">Landing pages, deliverables, tech approved</div></div>
+  </div>
+</div>
+
+<div id="s17" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">17 · Shotlist & Asset Requests Due</div><button class="dp-close" onclick="closeDetail('s17')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Team Leads</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Carly (sends template in #marketing)</div></div>
+  </div>
+  <div class="dp-section-label">Claude Skills</div>
+  <div class="dp-skills"><span class="dp-skill needed">/asset-request-brief (needed)</span></div>
+</div>
+
+<div id="s18" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">18 · Final Shot List Confirmation</div><button class="dp-close" onclick="closeDetail('s18')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Genevieve</div></div>
+  </div>
+  <div class="dp-pending">⏳ Waiting on notes from Erin</div>
+</div>
+
+<div id="s19" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">19 · Pre-Series Samples Received</div><button class="dp-close" onclick="closeDetail('s19')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">PD Team</div></div>
+    <div class="dp-card"><div class="dp-card-label">Note</div><div class="dp-card-value">Final formula, final packaging (may be hand-filled)</div></div>
+  </div>
+</div>
+
+<div id="s20" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">20 · Photoshoots — Ben Ritter + Jon Paterson + In-House</div><button class="dp-close" onclick="closeDetail('s20')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Genevieve</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Erin · Ben Ritter · Jon Paterson</div></div>
+    <div class="dp-card"><div class="dp-card-label">Tier 1</div><div class="dp-card-value">All 3 shoots</div></div>
+  </div>
+  <div class="dp-note"><div class="dp-note-source">Genevieve</div>We usually make a pre-pro deck in Figma to get everything organized. Also includes a run-of-show doc for crew and models.</div>
+  <div class="dp-section-label">Documents</div>
+  <div class="dp-links">
+    <a class="dp-link" href="https://www.figma.com/slides/OvLsru4BfNIMSTDnonrNNl/2026-Pre-Pro?node-id=1-42" target="_blank">2026 Pre-Pro Deck (Figma) ↗</a>
+    <a class="dp-link" href="https://www.figma.com/slides/BI3YOe66LKVVOqFpzCxsFR/Your-Skin-Shoot" target="_blank">Foundation Stick Shoot (Figma) ↗</a>
+    <a class="dp-link" href="https://docs.google.com/spreadsheets/d/1dRtoSxEU2QfUu6c1GRXLBq3knQq9RGgK8zWSjmoaVfo/edit?gid=947771161" target="_blank">Run of Show (Google Sheets) ↗</a>
+  </div>
+</div>
+
+<div id="s21" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">21 · Image Review & Selects Cycle</div><button class="dp-close" onclick="closeDetail('s21')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Bobbi (selecting) · Kirsten (visibility)</div></div>
+    <div class="dp-card"><div class="dp-card-label">Flow</div><div class="dp-card-value">BR lo-res → Erin organizes → Bobbi R1 → R2 → retouching</div></div>
+  </div>
+  <div class="dp-pending">⏳ Waiting on notes from Erin</div>
+</div>
+
+<div id="s22" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">22 · Receive Retouched Images & Review</div><button class="dp-close" onclick="closeDetail('s22')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Erin</div></div>
+  </div>
+  <div class="dp-pending">⏳ Waiting on notes from Erin</div>
+</div>
+
+<div id="s23" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">23 · All Images Approved — Tiers Assigned</div><button class="dp-close" onclick="closeDetail('s23')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Bobbi</div></div>
+  </div>
+</div>
+
+<div id="s24" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">24 · Creative Asset Review</div><button class="dp-close" onclick="closeDetail('s24')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Diana</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Presents</div><div class="dp-card-value">Model, product, lifestyle, texture</div></div>
+  </div>
+  <div class="dp-section-label">Claude Skills</div>
+  <div class="dp-skills"><span class="dp-skill needed">/creative-asset-review (needed)</span></div>
+</div>
+
+<div id="s25" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">25 · Assets Briefed and Designed</div><button class="dp-close" onclick="closeDetail('s25')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Team Leads</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Diana (design)</div></div>
+  </div>
+</div>
+
+<div id="s26" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">26 · Asset Deliverables Shared with Kirsten & Payal</div><button class="dp-close" onclick="closeDetail('s26')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Carly</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Kirsten · Payal</div></div>
+    <div class="dp-card"><div class="dp-card-label">Note in</div><div class="dp-card-value">#brandmarketingops</div></div>
+  </div>
+  <div class="dp-note"><div class="dp-note-source">Carly</div>2026 marketing assets can be found in the JRB 2026 – Integrated Marketing Figma file.</div>
+</div>
+
+<div id="s27" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">27 · Iterative Review with Cody</div><button class="dp-close" onclick="closeDetail('s27')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Carly</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Cadence</div><div class="dp-card-value">Wed review → Thu revise → Fri 2nd review</div></div>
+  </div>
+  <div class="dp-note"><div class="dp-note-source">Carly</div>After Kirsten and Payal review in Step 26, the same Figma file is passed to Cody for approval.</div>
+</div>
+
+<div id="s28" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">28 · Marketing Asset Review (optional)</div><button class="dp-close" onclick="closeDetail('s28')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Carly</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody · Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Format</div><div class="dp-card-value">Live meeting (Thursday)</div></div>
+  </div>
+  <div class="dp-note"><div class="dp-note-source">Carly</div>Optional — most likely only for Tier 1 launches, or launches with a significant campaign behind them.</div>
+</div>
+
+<div id="s29" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">29 · Share Marketing Assets with Bobbi</div><button class="dp-close" onclick="closeDetail('s29')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Bobbi</div></div>
+    <div class="dp-card"><div class="dp-card-label">Includes</div><div class="dp-card-value">Usage plan, channel placement, slides added to launch brief</div></div>
+  </div>
+</div>
+
+<div id="s30" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">30 · Marketing Plans & Creative Locked In</div><button class="dp-close" onclick="closeDetail('s30')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Bobbi</div></div>
+  </div>
+</div>
+
+<div id="s31" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">31 · Social Content Shot by Emma</div><button class="dp-close" onclick="closeDetail('s31')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Emma</div></div>
+    <div class="dp-card"><div class="dp-card-label">Goal</div><div class="dp-card-value">Social team takes over</div></div>
+  </div>
+</div>
+
+<div id="s32" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">32 · Strategy Retrospective</div><button class="dp-close" onclick="closeDetail('s32')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Payal · Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Covers</div><div class="dp-card-value">Campaign performance + creative review</div></div>
+  </div>
+  <div class="dp-section-label">Claude Skills</div>
+  <div class="dp-skills"><span class="dp-skill needed">/launch-retro (needed)</span></div>
+</div>
+
+<div id="s33" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">33 · Operations Retrospective</div><button class="dp-close" onclick="closeDetail('s33')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Carly</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Channel Leads</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody · Kirsten</div></div>
+  </div>
+  <div class="dp-note"><div class="dp-note-source">Carly</div>This step is new to the process — no examples yet. Will document once it's been run for the first time.</div>
+  <div class="dp-section-label">Claude Skills</div>
+  <div class="dp-skills"><span class="dp-skill needed">/launch-retro (needed)</span></div>
+</div>
+
+<!-- T2/3 detail panels -->
+<div id="t2s1" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 01 · PD Kickoff</div><button class="dp-close" onclick="closeDetail('t2s1')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Katie · Chrissy</div></div>
+    <div class="dp-card"><div class="dp-card-label">Attendees</div><div class="dp-card-value">Cody, Bobbi, Payal, Kirsten, Erin, Sam</div></div>
+  </div>
+  <div class="dp-note"><div class="dp-note-source">Katie</div>Process changing now that Nicole is on mat leave. Katie will share new PD Bulletin format once finalized with Ben and Cody.</div>
+  <div class="dp-section-label">Claude Skills</div>
+  <div class="dp-skills"><span class="dp-skill">/pd-bulletin</span><span class="dp-skill">/competitor-insights</span></div>
+</div>
+
+<div id="t2s2" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 02 · Strategic Brief + Campaign Brainstorm</div><button class="dp-close" onclick="closeDetail('t2s2')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Payal</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Merged</div><div class="dp-card-value">One meeting, one brief — separate brainstorm eliminated</div></div>
+  </div>
+  <div class="dp-section-label">Claude Skills</div>
+  <div class="dp-skills"><span class="dp-skill">/competitive-landscape</span><span class="dp-skill">/strategic-brief</span><span class="dp-skill">/pd-bulletin</span></div>
+</div>
+
+<div id="t2s3" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 03 · Solidify Strategy + Hand Off to Erin</div><button class="dp-close" onclick="closeDetail('t2s3')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Payal · Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody · Bobbi</div></div>
+    <div class="dp-card"><div class="dp-card-label">Merged</div><div class="dp-card-value">Consolidates 3 T1 steps into one motion</div></div>
+  </div>
+</div>
+
+<div id="t2s4" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 04 · Hand Samples Received</div><button class="dp-close" onclick="closeDetail('t2s4')">✕ close</button></div>
+  <div class="dp-grid"><div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">PD Team</div></div></div>
+</div>
+
+<div id="t2s5" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 05 · Creative Direction Meeting</div><button class="dp-close" onclick="closeDetail('t2s5')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Sam, Kirsten, Payal, Genevieve</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Bobbi · Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Merged</div><div class="dp-card-value">Copy/Creative deck folded in — no standalone deck</div></div>
+  </div>
+  <div class="dp-pending">⏳ Waiting on notes from Erin</div>
+</div>
+
+<div id="t2s6" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 06 · Launch Brief</div><button class="dp-close" onclick="closeDetail('t2s6')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Erin (build)</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Kirsten (brief)</div></div>
+    <div class="dp-card"><div class="dp-card-label">Merged</div><div class="dp-card-value">Also serves as launch deck — separate deck eliminated</div></div>
+  </div>
+  <div class="dp-section-label">Claude Skills</div>
+  <div class="dp-skills"><span class="dp-skill">/launch-brief</span><span class="dp-skill">/creative-kickoff</span></div>
+</div>
+
+<div id="t2s7" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 07 · Channel Strategy Due</div><button class="dp-close" onclick="closeDetail('t2s7')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Team Leads</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Note</div><div class="dp-card-value">Async review — team leads alignment meeting eliminated</div></div>
+  </div>
+</div>
+
+<div id="t2s8" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 08 · Cody Provides Channel Feedback</div><button class="dp-close" onclick="closeDetail('t2s8')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Kirsten</div></div>
+  </div>
+</div>
+
+<div id="t2s9" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 09 · Strategy Locked + Asset Requests Due</div><button class="dp-close" onclick="closeDetail('t2s9')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Team Leads</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody</div></div>
+  </div>
+</div>
+
+<div id="t2s10" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 10 · Pre-Series Samples + Final Shot List</div><button class="dp-close" onclick="closeDetail('t2s10')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">PD · Genevieve</div></div>
+  </div>
+</div>
+
+<div id="t2s11" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 11 · Jon Paterson + In-House Shoot</div><button class="dp-close" onclick="closeDetail('t2s11')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Genevieve</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Erin · Jon Paterson</div></div>
+    <div class="dp-card"><div class="dp-card-label">Note</div><div class="dp-card-value">Ben Ritter shoot eliminated for T2/3</div></div>
+  </div>
+</div>
+
+<div id="t2s12" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 12 · Selects & Retouching Cycle</div><button class="dp-close" onclick="closeDetail('t2s12')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Bobbi (selecting)</div></div>
+  </div>
+</div>
+
+<div id="t2s13" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 13 · Retouched Received & Approved</div><button class="dp-close" onclick="closeDetail('t2s13')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Bobbi</div></div>
+  </div>
+</div>
+
+<div id="t2s14" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 14 · Creative Asset Review</div><button class="dp-close" onclick="closeDetail('t2s14')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Diana</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody</div></div>
+  </div>
+</div>
+
+<div id="t2s15" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 15 · Assets Briefed and Designed</div><button class="dp-close" onclick="closeDetail('t2s15')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Team Leads</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Diana (design)</div></div>
+  </div>
+</div>
+
+<div id="t2s16" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 16 · Asset Deliverables Shared</div><button class="dp-close" onclick="closeDetail('t2s16')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Carly</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Kirsten · Payal</div></div>
+  </div>
+  <div class="dp-note"><div class="dp-note-source">Carly</div>Assets in the JRB 2026 – Integrated Marketing Figma file.</div>
+</div>
+
+<div id="t2s17" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 17 · Marketing Asset Review</div><button class="dp-close" onclick="closeDetail('t2s17')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Carly</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Marketing Team</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody · Kirsten</div></div>
+  </div>
+</div>
+
+<div id="t2s18" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 18 · Share Marketing Assets with Bobbi</div><button class="dp-close" onclick="closeDetail('t2s18')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Erin</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Bobbi</div></div>
+  </div>
+</div>
+
+<div id="t2s19" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 19 · Marketing Plans & Creative Locked In</div><button class="dp-close" onclick="closeDetail('t2s19')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Bobbi</div></div>
+  </div>
+</div>
+
+<div id="t2s20" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 20 · Social Content Shot by Emma</div><button class="dp-close" onclick="closeDetail('t2s20')">✕ close</button></div>
+  <div class="dp-grid"><div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Emma</div></div></div>
+</div>
+
+<div id="t2s21" class="detail-panel">
+  <div class="dp-top"><div class="dp-title">T2/3 · 21 · Combined Retrospective</div><button class="dp-close" onclick="closeDetail('t2s21')">✕ close</button></div>
+  <div class="dp-grid">
+    <div class="dp-card"><div class="dp-card-label">Owner</div><div class="dp-card-value">Kirsten</div></div>
+    <div class="dp-card"><div class="dp-card-label">Supporting</div><div class="dp-card-value">Carly · Channel Leads</div></div>
+    <div class="dp-card"><div class="dp-card-label">Approver</div><div class="dp-card-value">Cody</div></div>
+    <div class="dp-card"><div class="dp-card-label">Merged</div><div class="dp-card-value">Strategy + ops in one meeting</div></div>
+  </div>
+  <div class="dp-section-label">Claude Skills</div>
+  <div class="dp-skills"><span class="dp-skill needed">/launch-retro (needed)</span></div>
+</div>
+
+</div>
+
+<script>
+var currentDetail = null;
+var currentArea = null;
+
+var stepToPhaseArea = {
+  s1:'da-t1-p1',s2:'da-t1-p1',s3:'da-t1-p1',s4:'da-t1-p1',s5:'da-t1-p1',s6:'da-t1-p1',s7:'da-t1-p1',
+  s8:'da-t1-p2',s9:'da-t1-p2',s10:'da-t1-p2',
+  s11:'da-t1-p3',s12:'da-t1-p3',s13:'da-t1-p3',s14:'da-t1-p3',s15:'da-t1-p3',s16:'da-t1-p3',s17:'da-t1-p3',
+  s18:'da-t1-p4',s19:'da-t1-p4',s20:'da-t1-p4',s21:'da-t1-p4',s22:'da-t1-p4',s23:'da-t1-p4',s24:'da-t1-p4',
+  s25:'da-t1-p5',s26:'da-t1-p5',s27:'da-t1-p5',s28:'da-t1-p5',s29:'da-t1-p5',s30:'da-t1-p5',s31:'da-t1-p5',
+  s32:'da-t1-p6',s33:'da-t1-p6',
+  t2s1:'da-t23-p1',t2s2:'da-t23-p1',t2s3:'da-t23-p1',t2s4:'da-t23-p1',
+  t2s5:'da-t23-p2',
+  t2s6:'da-t23-p3',t2s7:'da-t23-p3',t2s8:'da-t23-p3',t2s9:'da-t23-p3',
+  t2s10:'da-t23-p4',t2s11:'da-t23-p4',t2s12:'da-t23-p4',t2s13:'da-t23-p4',t2s14:'da-t23-p4',
+  t2s15:'da-t23-p5',t2s16:'da-t23-p5',t2s17:'da-t23-p5',t2s18:'da-t23-p5',t2s19:'da-t23-p5',t2s20:'da-t23-p5',
+  t2s21:'da-t23-p6'
+};
+
+function openDetail(id) {
+  var panel = document.getElementById(id);
+  if (!panel) return;
+  var areaId = stepToPhaseArea[id];
+  var area = document.getElementById(areaId);
+  if (!area) return;
+
+  if (currentDetail === id) {
+    closeDetail(id);
+    return;
+  }
+
+  if (currentDetail) {
+    var prev = document.getElementById(currentDetail);
+    if (prev) {
+      prev.classList.remove('open');
+      document.body.appendChild(prev);
+    }
+    document.querySelectorAll('.step.active').forEach(function(s) { s.classList.remove('active'); });
+    if (currentArea) currentArea.innerHTML = '';
+  }
+
+  area.appendChild(panel);
+  panel.classList.add('open');
+  currentDetail = id;
+  currentArea = area;
+
+  event.currentTarget.classList.add('active');
+  setTimeout(function() { panel.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 50);
+}
+
+function closeDetail(id) {
+  var panel = document.getElementById(id);
+  if (panel) {
+    panel.classList.remove('open');
+    document.body.appendChild(panel);
+  }
+  document.querySelectorAll('.step.active').forEach(function(s) { s.classList.remove('active'); });
+  if (currentArea) currentArea.innerHTML = '';
+  currentDetail = null;
+  currentArea = null;
+}
+
+function showTier(tier) {
+  document.querySelectorAll('.tier-content').forEach(function(el) { el.classList.remove('active'); });
+  document.querySelectorAll('.tier-btn').forEach(function(el) { el.classList.remove('active'); });
+  document.getElementById(tier).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (currentDetail) closeDetail(currentDetail);
+}
+</script>
+
+</body>
+</html>
